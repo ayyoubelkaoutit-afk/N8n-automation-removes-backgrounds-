@@ -1,0 +1,193 @@
+{
+  "name": "First_automation",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1QwjGYl814xqbcGjNdjQFda-xjug1qR8C",
+          "mode": "list",
+          "cachedResultName": "INPUT IMAGES",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1QwjGYl814xqbcGjNdjQFda-xjug1qR8C"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -64
+      ],
+      "id": "06af7027-a9a9-436f-863b-5852623faff2",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "2bYek8JWz5GuyyHB",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }} ",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        160,
+        -64
+      ],
+      "id": "a4651a00-16aa-4a0a-8f1b-c3e6eecab326",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "2bYek8JWz5GuyyHB",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $json.name }}_no_bg.png",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1rrXPuv2nwYDxFTvrsFj8SvXU_-MCnxER",
+          "mode": "list",
+          "cachedResultName": "OUTPUT IMAGES",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1rrXPuv2nwYDxFTvrsFj8SvXU_-MCnxER"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        576,
+        -64
+      ],
+      "id": "3c294910-9060-471a-a338-6071783a9728",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "2bYek8JWz5GuyyHB",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.remove.bg/v1.0/removebg",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "VQbwamYogrW3sKUQFnv1iLEr"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "image_file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        352,
+        -64
+      ],
+      "id": "f0f26120-5c91-4439-9067-ea6f427ee10f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "content": "Ayyoub EL KAOUTIT"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        288,
+        -176
+      ],
+      "id": "ef9c7902-98f2-4680-8761-6b1b89d35f4d",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "243f2303-c793-4e59-bb85-3a949b9ebd1f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5a8770c894bcc9cd7c596d201bc7821ff2eb3b362394bd92ebecc4d421498d15"
+  },
+  "id": "XXrkBhlGkgibOhsp",
+  "tags": []
+}
